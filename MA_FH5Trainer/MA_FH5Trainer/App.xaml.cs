@@ -39,6 +39,23 @@ public partial class App
     {
         await Host.StartAsync();
         //HotkeysManager.SetupSystemHook();
+        LoadLanguage();
+    }
+
+    private void LoadLanguage()
+    {
+        string language = MA_FH5Trainer.Properties.Settings.Default.Language;
+        ResourceDictionary dict = new ResourceDictionary();
+        switch (language)
+        {
+            case "Chinese":
+                dict.Source = new Uri("Resources\\Translations\\Chinese.xaml", UriKind.Relative);
+                break;
+            default:
+                dict.Source = new Uri("Resources\\Translations\\English.xaml", UriKind.Relative);
+                break;
+        }
+        Application.Current.Resources.MergedDictionaries.Add(dict);
     }
 
     private async void App_OnExit(object sender, ExitEventArgs e)

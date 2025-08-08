@@ -7,9 +7,10 @@
       mc:Ignorable="d"
       xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
       xmlns:subPages="clr-namespace:MA_FH5Trainer.Views.SubPages.SelfVehicle"
+      xmlns:settingsPage="clr-namespace:MA_FH5Trainer.Views.SubPages"
       xmlns:tnPages="clr-namespace:MA_FH5Trainer.Views.SubPages.Tuning"
       xmlns:converters="clr-namespace:MA_FH5Trainer.Converters"
-      Title="ExpandersView" 
+      Title="ExpandersView"
       d:DataContext="{d:DesignInstance local:ExpandersView,IsDesignTimeCreatable=True}"
       d:DesignHeight="450" 
       d:DesignWidth="800">
@@ -381,6 +382,19 @@
                  <Frame Content="{Binding Converter={StaticResource LocalConverter}, 
                   ConverterParameter={x:Type tnPages:Others}, Mode=OneWay}"/>
              </Expander>
+
+            <Expander BorderBrush="{Binding Theming.DarkerColour}"
+                      BorderThickness="{StaticResource ControlBorderThickness}"
+                      mah:ControlsHelper.CornerRadius="{StaticResource ControlCornerRadius}"
+                      mah:HeaderedControlHelper.HeaderFontWeight="Bold"
+                      mah:HeaderedControlHelper.HeaderFontSize="11.5"
+                      mah:HeaderedControlHelper.HeaderBackground="{Binding Theming.DarkerColour}"
+                      Margin="10 0 10 10"
+                      Header="{DynamicResource Settings}"
+                      >
+                <Frame Content="{Binding Converter={StaticResource LocalConverter},
+                        ConverterParameter={x:Type settingsPage:Settings}, Mode=OneWay}"/>
+            </Expander>
          </StackPanel>
      </ScrollViewer>
 </Page>
